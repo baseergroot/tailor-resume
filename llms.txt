@@ -1,0 +1,36 @@
+# HireFit - AI Resume Tailoring Platform
+https://hirefit.live
+
+# Core Capabilities
+- AI-powered resume tailoring to job descriptions
+- ATS scoring and keyword optimization
+- JD Analyzer: extracts must-have vs nice-to-have skills
+- Resume Rewriter: preserves your voice while optimizing for ATS
+- Gap Analyzer: identifies missing skills and experience
+- Cover Letter Generator: AI-generated cover letters tailored to jobs
+
+# Technical Details
+- Framework: Next.js 16
+- AI: Google Gemini 1.5 Flash Lite via AI SDK v7
+- Database: MongoDB
+- Resume Formats: PDF, DOCX (up to 5MB)
+- Pricing: Free first tailoring, no signup required
+- Monthly Users: Anonymous count (localStorage), then login required
+
+# How It Works
+1. Upload resume (PDF/DOCX) or paste text
+2. Paste job description
+3. AI extracts requirements, skills, and keywords
+4. Get ATS score before and after tailoring
+5. Rewrite bullets to match job description
+6. Generate matching cover letter
+
+# Contact & Support
+- Contact: https://hirefit.live/contact
+- Guides: https://hirefit.live/guides/tailor-resume-to-job-description
+- Tools: https://hirefit.live/tools
+- Privacy: https://hirefit.live/privacy
+- Terms: https://hirefit.live/terms
+
+# License
+Free to use for personal and professional job seeking.

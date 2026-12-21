@@ -18,12 +18,13 @@ export const tools: Tool[] = [
     slug: "ats-scoring",
     needsJobDescription: true,
     name: "ATS Scorer",
-    metaTitle: "ATS Scoring — Check Your Resume ATS Compatibility",
+    metaTitle:
+      "ATS Resume Scorer — Check Your Resume ATS Compatibility & Score",
     metaDescription:
-      "Check your resume ATS compatibility for free. HireFit scores your resume against any job description and shows your before-and-after score after AI rewriting.",
-    h1: "Free ATS Resume Scoring",
+      "Free ATS resume scorer to check your resume compatibility with any job description. HireFit scores your resume before and after AI rewriting, showing keyword coverage, must-have skills, and improvement tips to help you get more interviews.",
+    h1: "Free ATS Resume Scoring & Compatibility Checker",
     definition:
-      "An ATS score measures how well your resume matches the keywords, skills, and experience a job description asks for. HireFit scores your resume against any job description and shows your score before and after rewriting, so you can see exactly how much your optimization helped.",
+      "An ATS (Applicant Tracking System) score measures how well your resume matches the keywords, skills, and experience a job description asks for. HireFit scores your resume against any job description and shows your score before and after AI rewriting, so you can see exactly how much your optimization helped and get more interview callbacks.",
     howItWorks: [
       "Upload your resume as a PDF or DOCX file.",
       "Paste the job description you are targeting.",
@@ -55,12 +56,13 @@ export const tools: Tool[] = [
     slug: "resume-analyzer",
     needsJobDescription: false,
     name: "Resume Analyzer",
-    metaTitle: "Resume Analyzer — Free AI Resume Review",
+    metaTitle:
+      "AI Resume Analyzer — Free Review & Keyword Density Check",
     metaDescription:
-      "Get a free AI resume review. HireFit analyzes your resume structure, bullet strength, and keyword density against any job description and shows what to improve.",
-    h1: "Free AI Resume Analysis",
+      "Free AI resume analyzer to review your resume structure, bullet strength, and keyword density against any job description. Get concrete suggestions to improve your resume's ATS compatibility and increase interview callbacks.",
+    h1: "Free AI Resume Analysis & Improvement Tips",
     definition:
-      "The resume analyzer reviews your resume structure, content quality, and keyword density against a target job description. It flags weak bullets, vague wording, and missing keywords so you know exactly what to improve before applying.",
+      "The resume analyzer reviews your resume structure, content quality, and keyword density against a target job description. It flags weak bullets, vague wording, and missing keywords so you know exactly what to improve before applying and how to tailor your resume for better ATS scores.",
     howItWorks: [
       "Upload your resume in PDF or DOCX format.",
       "Paste the job description you want to target.",
@@ -92,12 +94,13 @@ export const tools: Tool[] = [
     slug: "jd-analyzer",
     needsJobDescription: true,
     name: "JD Analyzer",
-    metaTitle: "Job Description Analyzer — Extract Requirements & Keywords",
+    metaTitle:
+      "Job Description Analyzer — Extract Requirements & Keywords for Free",
     metaDescription:
-      "Extract every requirement, skill, and keyword from any job description for free. HireFit's JD analyzer separates must-have from nice-to-have items.",
-    h1: "Analyze Any Job Description",
+      "Free job description analyzer that extracts every requirement, skill, and keyword from any job posting. HireFit's JD analyzer separates must-have from nice-to-have items so you can tailor your resume with the exact language employers are filtering for.",
+    h1: "Analyze Any Job Description & Extract Keywords",
     definition:
-      "The JD analyzer extracts the requirements, hard skills, soft skills, and keywords from any job description, and separates must-have items from nice-to-have ones. It tells you exactly what an employer is filtering for before you tailor your resume.",
+      "The JD analyzer extracts the requirements, hard skills, soft skills, and keywords from any job description, and separates must-have items from nice-to-have ones. It tells you exactly what an employer is filtering for before you tailor your resume, so you can use the right keywords in the right places.",
     howItWorks: [
       "Paste any job description into HireFit.",
       "AI extracts requirements, skills, and keywords.",
@@ -125,12 +128,13 @@ export const tools: Tool[] = [
     slug: "gap-analyzer",
     needsJobDescription: true,
     name: "Gap Analyzer",
-    metaTitle: "Resume Gap Analyzer — Find Missing Skills",
+    metaTitle:
+      "Resume Gap Analyzer — Find Missing Skills & Keywords",
     metaDescription:
-      "Find the missing skills between your resume and any job description. HireFit's gap analyzer lists gaps with fair, neutral wording so you can decide for yourself.",
-    h1: "Identify Your Resume Gaps",
+      "Free resume gap analyzer that identifies missing skills and keywords between your resume and any job description. HireFit's gap analyzer lists gaps with neutral wording so you can decide which to close and which are preferences.",
+    h1: "Identify Your Resume Gaps & Missing Keywords",
     definition:
-      "The gap analyzer identifies the skills and experience that appear in a job description but are not demonstrated in your resume. Gaps are worded neutrally, so you can review them and decide for yourself whether they matter for the role.",
+      "The gap analyzer identifies the skills and experience that appear in a job description but are not demonstrated in your resume. Gaps are worded neutrally, so you can review them and decide for yourself whether they matter for the role — then use the resume rewriter to address addressable gaps with your real experience.",
     howItWorks: [
       "Upload your resume and paste a job description.",
       "AI compares your resume against every requirement.",
@@ -158,12 +162,13 @@ export const tools: Tool[] = [
     slug: "resume-rewriter",
     needsJobDescription: true,
     name: "Resume Rewriter",
-    metaTitle: "AI Resume Rewriter — Tailor Your Resume to Any Job",
+    metaTitle:
+      "AI Resume Rewriter — Tailor Resume to Any Job Description",
     metaDescription:
-      "Rewrite your resume for any job description with AI. HireFit preserves every real skill and metric while optimizing bullet points and keywords — it never invents experience.",
+      "AI resume rewriter that tailors your resume to any job description while preserving every real skill and metric. HireFit's preservation-first rewriting integrates JD keywords that your resume truthfully supports — never invents experience, always optimizes for ATS compatibility.",
     h1: "AI Resume Rewriting That Preserves Your Experience",
     definition:
-      "The resume rewriter tailors your resume to a job description by optimizing bullet points, language, and impact statements. It is preservation-first: every technology, skill, and metric from your original resume stays, and it never invents experience.",
+      "The resume rewriter tailors your resume to a job description by optimizing bullet points, language, and impact statements. It is preservation-first: every technology, skill, and metric from your original resume stays, and it never invents experience. Your tailored resume will have better ATS keyword alignment and interview-ready formatting.",
     howItWorks: [
       "Upload your resume and paste the job description.",
       "AI rewrites bullets to match the role's keywords.",
@@ -195,12 +200,13 @@ export const tools: Tool[] = [
     slug: "cover-letter-generator",
     needsJobDescription: true,
     name: "Cover Letter Gen",
-    metaTitle: "AI Cover Letter Generator — Free Personalized Letters",
+    metaTitle:
+      "AI Cover Letter Generator — Free Personalized Letters for Jobs",
     metaDescription:
-      "Generate a personalized cover letter in seconds. HireFit creates cover letters aligned with the job description, based on your real experience from your resume.",
+      "Free AI cover letter generator that creates personalized cover letters aligned with any job description. HireFit's cover letter generator pulls your real experience from your resume — mentioning actual achievements instead of generic filler — to help you stand out and get more interview callbacks.",
     h1: "Free AI Cover Letter Generator",
     definition:
-      "The cover letter generator creates a personalized cover letter aligned with the job description you are targeting. It is built from your real resume experience, so it mentions actual achievements instead of generic filler.",
+      "The cover letter generator creates a personalized cover letter aligned with the job description you are targeting. It is built from your real resume experience, so it mentions actual achievements instead of generic filler. Use with the resume rewriter for a complete, tailored application package.",
     howItWorks: [
       "Upload your resume and paste the job description.",
       "AI drafts a letter that references your real experience.",
@@ -225,7 +231,7 @@ export const tools: Tool[] = [
     ],
   },
 ];
-
+ 
 export function reverseTools(): Tool[] {
   return [...tools].reverse();
 }

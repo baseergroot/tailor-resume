@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "openseo": {
+        "type": "remote",
+        "url": "https://app.openseo.so/mcp"
+      }
+    }
+  }
+}
