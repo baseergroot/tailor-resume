@@ -305,7 +305,7 @@ export default function Page() {
           Get AI-powered analysis, ATS scoring, and a tailored resume in under a minute.
         </p>
         <CTATracking
-          href="/tools/ats-scoring"
+          href="/dashboard"
           className="mm-btn mm-btn-tertiary px-8 py-3 text-base"
           eventName="landing_cta_clicked"
           ctaLabel="Start Now — It&apos;s Free"
