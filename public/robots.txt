@@ -1,0 +1,11 @@
+User-Agent: *
+Allow: /
+Allow: /tools/
+Allow: /guides/
+Disallow: /dashboard
+Disallow: /sign-in
+Disallow: /sign-up
+Disallow: /api/
+Disallow: /clerk/
+
+Sitemap: https://www.hirefit.live/sitemap.xml
