@@ -185,7 +185,7 @@ export default function Page() {
         </p>
         <div className="flex flex-col sm:flex-row gap-4 w-full">
           <CTATracking
-            href="/guides/tailor-resume-to-job-description"
+            href="/dashboard"
             className="mm-btn mm-btn-primary px-10 py-4 text-lg w-full sm:w-auto flex-1"
             eventName="landing_cta_clicked"
             ctaLabel="Tailor My Resume Free"
