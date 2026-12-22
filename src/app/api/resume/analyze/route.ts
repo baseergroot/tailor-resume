@@ -12,6 +12,11 @@ export async function POST(request: Request) {
     const body = await request.json()
     jobDescription = typeof body.jobDescription === "string" ? body.jobDescription : ""
     generateCoverLetter = Boolean(body.generateCoverLetter)
+
+    // Store job title and ID if provided for reference
+    if (body.jobTitle) {
+      // We could store this somewhere, but for now just accept it
+    }
   } catch {
     return Response.json({ error: "Invalid request body" }, { status: 400 })
   }

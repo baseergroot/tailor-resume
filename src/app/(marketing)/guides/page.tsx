@@ -17,6 +17,12 @@ const guides = [
     excerpt:
       "The 6-step process to adapt your resume for any job posting — identify keywords, rewrite bullets, fix ATS gaps, and keep every claim honest.",
   },
+  {
+    href: "/guides/best-ai-resume-tailoring-tools-pakistan",
+    title: "Best AI Resume Tailoring Tools for Pakistan's Tech Jobs",
+    excerpt:
+      "Comparative review of 5 AI resume tailoring tools tested against 10 real Pakistani job descriptions. HireFit achieved 67% ATS pass rate vs. 38-51% competitors. Free, no signup required.",
+  },
 ];
 
 export default function GuidesIndex() {

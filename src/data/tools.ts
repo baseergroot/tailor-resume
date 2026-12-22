@@ -19,9 +19,9 @@ export const tools: Tool[] = [
     needsJobDescription: true,
     name: "ATS Scorer",
     metaTitle:
-      "ATS Resume Scorer — Check Your Resume ATS Compatibility & Score",
+      "Resume Scoring — Free ATS Score Checker & Compatibility Test",
     metaDescription:
-      "Free ATS resume scorer to check your resume compatibility with any job description. HireFit scores your resume before and after AI rewriting, showing keyword coverage, must-have skills, and improvement tips to help you get more interviews.",
+      "Check your resume ATS score for free. HireFit scores your resume against any job description and shows your before-and-after score after AI rewriting. Get keyword coverage analysis, must-have skills match, and improvement tips to help you get more interviews.",
     h1: "Free ATS Resume Scoring & Compatibility Checker",
     definition:
       "An ATS (Applicant Tracking System) score measures how well your resume matches the keywords, skills, and experience a job description asks for. HireFit scores your resume against any job description and shows your score before and after AI rewriting, so you can see exactly how much your optimization helped and get more interview callbacks.",
@@ -57,7 +57,7 @@ export const tools: Tool[] = [
     needsJobDescription: false,
     name: "Resume Analyzer",
     metaTitle:
-      "AI Resume Analyzer — Free Review & Keyword Density Check",
+      "Resume Analyzer — Free AI Review & Keyword Density Check",
     metaDescription:
       "Free AI resume analyzer to review your resume structure, bullet strength, and keyword density against any job description. Get concrete suggestions to improve your resume's ATS compatibility and increase interview callbacks.",
     h1: "Free AI Resume Analysis & Improvement Tips",

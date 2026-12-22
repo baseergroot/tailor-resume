@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import type { z } from "zod"
+import { useSearchParams } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
@@ -15,10 +16,12 @@ import {
 } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
+import { z } from "zod"
 import AgentResponseSchema from "@/schema/agentResponseSchema"
 import ToolStepper, { toolLabel, type ToolStep } from "@/components/ToolStepper"
 import { trackEventClient } from "@/lib/analytics/track-event-client"
 import { getAnonymousTailorCount } from "@/lib/anonymous-storage"
+import { redirect } from "next/navigation"
 
 type AnalysisResult = z.infer<typeof AgentResponseSchema>
 
@@ -353,7 +356,24 @@ export default function ResumeAnalyzer({
   showLoginModal,
   onLoginClick,
 }: ResumeAnalyzerProps) {
-  const [jobDescription, setJobDescription] = useState("")
+  const searchParams = useSearchParams()
+  const pathname = usePathname()
+
+  // Check for job prefill from URL (e.g., from Jobs page "Tailor my resume" button)
+  const urlJobDescription = searchParams.get("jobDescription") || ""
+  const urlJobTitle = searchParams.get("jobTitle") || ""
+  const urlJobId = searchParams.get("jobId") || ""
+
+  // Initialize job description from URL if provided and no manual entry yet
+  const [jobDescription, setJobDescription] = useState(() => {
+    // If there's a URL job description and no resumeText yet (or user hasn't edited),
+    // use the URL value. Otherwise start empty so user can paste their own.
+    if (urlJobDescription.trim() && !resumeText) {
+      return urlJobDescription
+    }
+    return ""
+  })
+
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [error, setError] = useState("")
   const [isRunning, setIsRunning] = useState(false)
@@ -430,10 +450,15 @@ export default function ResumeAnalyzer({
 
     try {
       const apiEndpoint = isAnonymous ? "/api/resume/analyze-anonymous" : "/api/resume/analyze"
-      const body: Record<string, unknown> = { jobDescription, generateCoverLetter: false }
+      // Use jobDescription from URL params if available, otherwise use state
+      const effectiveJobDescription = jobDescription || urlJobDescription || ""
+      const body: Record<string, unknown> = { jobDescription: effectiveJobDescription, generateCoverLetter: false }
       if (isAnonymous && resumeText) {
         body.resumeText = resumeText
         body.sessionId = "anonymous"
+      }
+      if (urlJobTitle) {
+        body.jobTitle = urlJobTitle
       }
 
       const response = await fetch(apiEndpoint, {
