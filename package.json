@@ -17,6 +17,7 @@
     "@react-pdf/renderer": "^4.9.0",
     "@remixicon/react": "^4.9.0",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "ai": "^7.0.66",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
