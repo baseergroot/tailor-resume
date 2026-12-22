@@ -195,6 +195,9 @@ export default function Page() {
           <a href="#features" className="mm-btn mm-btn-secondary px-8 py-3 text-base w-full sm:w-auto flex-1 inline-flex items-center justify-center">
             See How It Works
           </a>
+          <a href="/tools/ats-scoring" className="mm-btn mm-btn-tertiary px-10 py-4 text-lg w-full sm:w-auto flex-1">
+            Check ATS Score →
+          </a>
         </div>
         <p className="mt-4 text-sm text-mm-muted">
           No signup required · First tailoring free · PDF & DOCX supported
