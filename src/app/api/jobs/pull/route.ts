@@ -97,7 +97,7 @@ export async function POST(request: Request) {
 
       if (cached && !force) {
         const ageHours = (Date.now() - cached.fetchedAt.getTime()) / (1000 * 60 * 60);
-        const ttlHours = getTtlHours();
+        const ttlHours = await getTtlHours();
 
         if (ageHours < ttlHours) {
           // Use cached job - but need to ensure it's normalized

@@ -41,5 +41,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   });
 
+  entries.push({
+    url: `${siteUrl}/guides/best-ai-resume-tailoring-tools-pakistan`,
+    lastModified: BUILD_DATE,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  });
+
+  entries.push({
+    url: `${siteUrl}/resources`,
+    lastModified: BUILD_DATE,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  });
+
+  entries.push({
+    url: `${siteUrl}/scholarship`,
+    lastModified: BUILD_DATE,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  });
+
+  entries.push({
+    url: `${siteUrl}/press`,
+    lastModified: BUILD_DATE,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  });
+
   return entries;
 }

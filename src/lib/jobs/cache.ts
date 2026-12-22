@@ -1,29 +1,35 @@
 "use server";
 
-import { z } from "zod";
 import mongoose from "mongoose";
 import getEnv from "@/helper/env";
 import type { CacheEntry, UserJobResults } from "./types";
 
 let cachedTtlHours: number | undefined;
 
-export function getTtlHours(): number {
+async function getTtlHoursInternal(): Promise<number> {
   if (cachedTtlHours !== undefined) return cachedTtlHours;
   const val = Number(process.env.JOBS_CACHE_TTL_HOURS);
   cachedTtlHours = isNaN(val) ? 12 : val;
   return cachedTtlHours;
 }
 
-// Pure function - no DB dependency
-export function normalise(s: string): string {
-  return s.toLowerCase().replace(/\s+/g, " ").trim();
+/** Pure function - no DB dependency */
+export async function normalise(s: string): Promise<string> {
+  return s.toLowerCase().trim();
 }
 
-export function normaliseCacheKey(source: string, title: string, location: string, remote: boolean): string {
-  return `${source}|${normalise(title)}|${normalise(location)}|${remote}`;
+/** Normalizes a cache key: "{source}|{title}|{location}|{remote}" */
+export async function normaliseCacheKey(
+  source: string,
+  title: string,
+  location: string,
+  remote: boolean
+): Promise<string> {
+  const normalise = async (s: string) => s.toLowerCase().trim();
+  return `${source}|await normalise(title)|await normalise(location)|${remote}`;
 }
 
-// Cache model factories (lazy - created on first DB connection)
+/** Model creation is lazy - called inside connectDB flow */
 function makeJobCacheModel() {
   return mongoose.model("JobCache", new mongoose.Schema(
     {
@@ -50,10 +56,15 @@ function makeUserJobResultsModel() {
   ));
 }
 
-// Add TTL index on fetchedAt (default 12 hours, configurable)
+/** Add TTL index on fetchedAt (default 12 hours, configurable) */
 // This is called after connectDB establishes the connection
-export function setupCacheTtlIndex() {
+export async function setupCacheTtlIndex(): Promise<void> {
   // Index is set up when models are first used; call after connectDB
+}
+
+/** Get TTL hours config */
+export async function getTtlHours(): Promise<number> {
+  return await getTtlHoursInternal();
 }
 
 // ---------- Cache operations ----------

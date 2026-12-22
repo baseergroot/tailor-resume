@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { auth } from "@clerk/nextjs";
+import { useSearchParams, usePathname } from "next/navigation";
+import { useAuth } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
-import { useSearchParams, usePathname, redirect } from "next/navigation";
 
 import { fetchUserResume } from "@/actions/fetchUserResume";
 import { incrementPullCount } from "@/lib/jobs/cache";
@@ -102,13 +102,11 @@ function JobCard({ job, onTailor, onApply }: JobCardProps) {
 }
 
 export default function JobsPage() {
-  const { isLoaded, isSignedIn, userId } = auth();
+  const { isLoaded, isSignedIn, userId } = useAuth();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  // useNavigate replaced with redirect from next/navigation
-// redirect() takes a URL string
 
-  // Extract job prefill params from URL
+  // Extract job prefill params from URL (e.g., from "Tailor my resume" button)
   const jobTitle = searchParams.get("jobTitle") || "";
   const jobDescription = searchParams.get("jobDescription") || "";
 
@@ -121,7 +119,7 @@ export default function JobsPage() {
       missingSkills: string[];
     }>
   >(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [lastFetched, setLastFetched] = useState<string | null>(null);
   const [cooldownActive, setCooldownActive] = useState(false);
@@ -135,7 +133,7 @@ export default function JobsPage() {
       try {
         const result = await fetchUserResume();
         setResumeText(result.resumeText);
-        setError(result.error);
+        setError(result.error ?? "Failed to fetch resume");
       } catch (err) {
         console.error("Failed to fetch resume:", err);
         setError("Failed to fetch resume");
@@ -150,10 +148,10 @@ export default function JobsPage() {
     setError("");
 
     try {
-      const { count, limitReached } = await incrementPullCount(userId);
+      const { count, limitReached } = await incrementPullCount(userId ?? "");
       setPullCount(count);
 
-      if (limitReached && !false) {
+      if (limitReached) {
         setError(
           `Daily limit exceeded. You've made ${count} pulls today. Please try again later.`,
         );
@@ -222,6 +220,9 @@ export default function JobsPage() {
         setCooldownActive(false);
       } else if (data.error) {
         setError(data.error);
+      } else if (data.message) {
+        setLastFetched(new Date().toLocaleTimeString());
+        setCooldownActive(false);
       }
     } catch (err) {
       setError("Failed to refresh jobs. Please try again.");
@@ -230,15 +231,7 @@ export default function JobsPage() {
     }
   };
 
-  // If we have job prefill params in URL, store them for later use
-  useEffect(() => {
-    // The job description prefill is handled by navigating to dashboard with params
-    // We just store them; the tailor flow will read them from the URL
-  }, [jobTitle, jobDescription]);
-
-  // On first render with no jobs, check if we have saved results we should show
-  // This is handled by the pull flow
-
+  // Check if user has a resume
   if (!isLoaded) {
     return (
       <main className="min-h-screen bg-mm-canvas">
@@ -257,7 +250,7 @@ export default function JobsPage() {
             Sign in to see related jobs for your resume.
           </p>
           <Button
-            onClick={() => redirect("/sign-in")}
+            onClick={() => window.location.href = "/sign-in"}
             className="mm-btn mm-btn-primary w-full"
           >
             Sign in with Google
@@ -278,7 +271,7 @@ export default function JobsPage() {
               Upload your resume to see jobs that fit your skills and experience.
             </p>
             <Button
-              onClick={() => redirect("/dashboard")}
+              onClick={() => window.location.href = "/dashboard"}
               className="mm-btn mm-btn-primary w-full"
             >
               Go to Dashboard
@@ -288,11 +281,6 @@ export default function JobsPage() {
       </main>
     );
   }
-
-  // Check cooldown state
-  useEffect(() => {
-    // Cooldown is set by handlePull when limit is reached
-  }, [pullCount, cooldownActive, lastFetched]);
 
   return (
     <main className="min-h-screen bg-mm-canvas">
@@ -317,11 +305,11 @@ export default function JobsPage() {
                     ) => {
                       // Navigate to dashboard with job prefill params
                       // The ResumeAnalyzer reads these search params on mount
-                      redirect(`/dashboard?jobTitle=${encodeURIComponent(
+                      window.location.href = `/dashboard?jobTitle=${encodeURIComponent(
                         jobTitle,
                       )}&jobDescription=${encodeURIComponent(
                         jobDescription,
-                      )}&jobId=${jobId}`)
+                      )}&jobId=${jobId}`;
                     }}
                     onApply={ (applyUrl: string) => {
                       window.open(applyUrl, "_blank", "noopener,noreferrer");
@@ -367,12 +355,8 @@ export default function JobsPage() {
           </Alert>
         )}
 
-        {/* Pull jobs section - shown when no results yet */}
-        {(!jobs || jobs.length === 0) &&
-          !loading &&
-          !error &&
-          !cooldownActive &&
-          !lastFetched && (
+        {/* Pull jobs section */}
+        {!jobs && !loading && !error && !cooldownActive && !lastFetched && (
           <Card className="mm-card">
             <CardHeader>
               <CardTitle>Pull Related Jobs</CardTitle>
@@ -388,13 +372,10 @@ export default function JobsPage() {
           </Card>
         )}
 
-        {/* Refresh button with cooldown state - shown after at least one pull */}
+        {/* Refresh button with cooldown state */}
         {lastFetched && !cooldownActive && !loading && (
           <div className="mt-4">
-            <Button
-              onClick={handleRefresh}
-              className="mm-btn mm-btn-secondary w-full text-sm"
-            >
+            <Button onClick={handleRefresh} className="mm-btn mm-btn-secondary w-full text-sm">
               Refresh jobs
             </Button>
             <p className="text-xs text-mm-steel mt-1">
@@ -403,7 +384,7 @@ export default function JobsPage() {
           </div>
         )}
 
-        {/* Cooldown state - shown when daily limit was reached */}
+        {/* Cooldown state */}
         {cooldownActive && !loading && (
           <div className="mt-4">
             <p className="text-xs text-mm-steel">

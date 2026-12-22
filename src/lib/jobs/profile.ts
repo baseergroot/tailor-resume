@@ -3,10 +3,10 @@
 import { generateText, Output } from "ai";
 import { google } from "@ai-sdk/google";
 import { z } from "zod";
-import { connectDB } from "@/lib/db";
 import { User } from "@/models/user";
 export type { Profile } from "./types";
 import type { Profile } from "./types";
+import connectDB from "../db";
 
 const PROFILE_TIMEOUT_MS = 12000;
 
