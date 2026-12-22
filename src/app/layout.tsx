@@ -107,6 +107,7 @@ gtag('config', 'G-FJRJRDMKL3');`}
         </Script>
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
