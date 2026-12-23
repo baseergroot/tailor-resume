@@ -55,7 +55,7 @@ export async function fetchJobs(keywords: string, location: string = "United Sta
           location: j.location || "",
           description: j.description || "",
           applyUrl: j.link || "",
-          postedAt: j.date ? new Date(j.date) : null,
+          postedAt: j.date ? j.date : null,
           remote: (j.description || "").toLowerCase().includes("remote"),
           attribution: { label: "Jooble", url: `https://jooble.org/api/${apiKey}` },
         })

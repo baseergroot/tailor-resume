@@ -42,7 +42,7 @@ async function fetchGreenhouse(slug: string): Promise<RawJob[]> {
           location: j.location ? j.location.city + ", " + j.location.state : "",
           description: j.description || "",
           applyUrl: j.url || "",
-          postedAt: j.start_date ? new Date(j.start_date).toISOString : null,
+          postedAt: j.start_date ? j.start_date: null,
           remote: j.location_type === "remote" || (j.description || "").toLowerCase().includes("remote"),
           attribution: { label: `Greenhouse (${slug})`, url: url },
         })
@@ -88,7 +88,7 @@ async function fetchLever(slug: string): Promise<RawJob[]> {
           location: j.location || "",
           description: j.about || "",
           applyUrl: j.apply_url || "",
-          postedAt: j.posted ? new Date(j.posted) : null,
+          postedAt: j.posted ? j.posted : null,
           remote: (j.about || "").toLowerCase().includes("remote"),
           attribution: { label: `Lever (${slug})`, url: url },
         })
@@ -137,7 +137,7 @@ async function fetchAshby(slug: string): Promise<RawJob[]> {
             .join(", "),
           description: j.description || "",
           applyUrl: j.apply_url || "",
-          postedAt: j.published_date ? new Date(j.published_date) : null,
+          postedAt: j.published_date ? j.published_date : null,
           remote: j.locations.some((loc: any) => loc.remote) || (j.description || "").toLowerCase().includes("remote"),
           attribution: { label: `Ashby (${slug})`, url: url },
         })

@@ -58,7 +58,7 @@ export async function fetchJobs(): Promise<RawJob[]> {
           location: j.location || "",
           description: j.description || "",
           applyUrl: j.url || "",
-          postedAt: j.published_at ? new Date(j.published_at).toISOString.toISOString() : null,
+          postedAt: j.published_at ? j.published_at.toISOString.toISOString() : null,
           remote: j.tags?.includes("Remote") || (j.description || "").toLowerCase().includes("remote"),
           attribution: { label: "Remotive", url: REMOTIVE_URL },
         })

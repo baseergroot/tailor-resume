@@ -42,7 +42,7 @@ export async function fetchJobs(): Promise<RawJob[]> {
           location: j.location || "",
           description: j.description || "",
           applyUrl: j.job_apply_link || "",
-          postedAt: j.posted_date ? new Date(j.posted_date).toISOString.toISOString() : null,
+          postedAt: j.posted_date ? j.posted_date.toISOString.toISOString() : null,
           remote: (j.description || "").toLowerCase().includes("remote"),
           attribution: { label: "Arbeitnow", url: ARBEITNOW_URL },
         })

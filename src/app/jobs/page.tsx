@@ -117,8 +117,8 @@ export default function JobsPage() {
       matchScore: number;
       matchedSkills: string[];
       missingSkills: string[];
-    }>
-  >(null);
+    } | null>
+>();
   const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [lastFetched, setLastFetched] = useState<string | null>(null);
@@ -287,17 +287,17 @@ export default function JobsPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-8 py-10 space-y-8">
 
         {/* Job card area */}
-        {jobs && jobs.length > 0 && (
+        {jobs && jobs.length > 0 && jobs.some((j) => j != null) && (
           <div>
             <Card className="mm-card">
               <CardHeader>
                 <CardTitle>Related Jobs</CardTitle>
               </CardHeader>
               <CardContent>
-                {jobs.map((job, i) => (
+                {jobs.filter((j) => j != null).map((job) => (
                   <JobCard
-                    key={i}
-                    job={job}
+                    key={job?.id}
+                    job={job!}
                     onTailor={(
                       jobId: string,
                       jobTitle: string,
@@ -309,7 +309,7 @@ export default function JobsPage() {
                         jobTitle,
                       )}&jobDescription=${encodeURIComponent(
                         jobDescription,
-                      )}&jobId=${jobId}`;
+                      )}&jobId=${job!.id}`;
                     }}
                     onApply={ (applyUrl: string) => {
                       window.open(applyUrl, "_blank", "noopener,noreferrer");

@@ -55,7 +55,7 @@ export async function fetchJobs(query: string): Promise<RawJob[]> {
           location,
           description: r.description || "",
           applyUrl: r.redirect_url || "",
-          postedAt: r.created_at ? new Date(r.created_at).toISOString() : null,
+          postedAt: r.created_at ? r.created_at.toISOString() : null,
           remote,
           attribution: { label: "Adzuna", url: url.toString() },
         };
