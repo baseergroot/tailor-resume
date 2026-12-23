@@ -27,11 +27,10 @@ const siteDescription =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "HireFit: Free AI Resume Tailoring | Beat ATS Filters Instantly",
+    default: siteTitle,
     template: "%s | HireFit",
   },
-  description:
-    "HireFit gives you a free AI-powered resume tailoring with no signup. Upload your resume, paste a job description, and get an ATS score, tailored resume, and cover letter in under 60 seconds. Join 2,000+ job seekers who landed more interviews.",
+  description: siteDescription,
   applicationName: "HireFit",
   keywords: [
     "AI resume builder",
